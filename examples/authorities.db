@@ -1,0 +1,27 @@
+;; Records of people, journals and publishers named in refs.bib, in
+;; the scbib database format.  A journal may have abbreviations, by
+;; which scbib-journal also finds it.
+
+(person
+ (name "Udi Manber")
+ (web "http://manber.com/"))
+
+(person
+ (name "Wadler, Philip")
+ (web "https://homepages.inf.ed.ac.uk/wadler/"))
+
+(journal
+ (name "Communications of the ACM")
+ (abbrev "Commun. ACM" "CACM")
+ (web "https://cacm.acm.org/"))
+
+(journal
+ (name "ACM Transactions on Programming Languages and Systems")
+ (abbrev "ACM Trans. Program. Lang. Syst." "TOPLAS"))
+
+(publisher
+ (name "Addison-Wesley")
+ (address "Reading, Massachusetts"))
+
+(publisher
+ (name "Palgrave Macmillan"))

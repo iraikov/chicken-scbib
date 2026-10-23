@@ -1,0 +1,10 @@
+(bib
+ (title "Fast Text Searching Allowing Errors")
+ (author "Sun Wu" "Udi Manber")
+ (web "http://dev.acm.org/pubs/citations/journals/cacm/1992-35-10/p83-wu/")
+ (journal "Communications of the ACM")
+ (volume "35")
+ (number "10")
+ (pages "83-91")
+ (year "1992")
+ (bibtype "article"))

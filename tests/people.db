@@ -1,0 +1,11 @@
+(person
+ (name "Gerald M. Weinberg")
+ (web "http://www.geraldmweinberg.com/"))
+
+(person
+ (name "Udi Manber")
+ (web "http://manber.com/"))
+
+(person
+ (name "Sun Wu")
+ (web "http://www.cs.ccu.edu.tw/~sw/"))

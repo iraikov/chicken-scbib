@@ -1,0 +1,27 @@
+scbib examples
+==============
+
+Run the Scheme programs with csi -s, and the shell script with sh,
+from this directory, after installing multidoc and scbib with
+chicken-install.
+
+  refs.bib          A BibTeX file of works on document processing,
+                    pretty printing and parsing, with @string macros,
+                    # concatenation, braces and TeX accents.
+  authorities.db    Records of people, journals and publishers, in the
+                    scbib database format.
+  paper.sxml        A short paper that cites entries of refs.bib in
+                    each citation mode, with a bibliography.
+
+  cite.scm          Renders paper.sxml in the numeric and author-year
+                    styles, as plain text and HTML, and with LaTeX's
+                    natbib commands.
+  database.scm      Lookups, queries, names, authority records,
+                    generated keys, adding entries, saving a database
+                    and writing BibTeX.  Writes refs-copy.db.
+  custom-style.scm  An alphabetic style, with labels such as [WM92],
+                    made with make-bib-style and the bibspec
+                    combinators.
+  cli.sh            The scbib program: import-bibtex, check, list,
+                    format, render and export-bibtex, and LaTeX with
+                    bibtex.  Writes its results to out/.

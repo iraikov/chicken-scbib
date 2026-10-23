@@ -1,0 +1,44 @@
+;; -*- Hen -*-
+
+((synopsis "Bibliography and cross-reference database for multidoc documents.")
+ (version "2.0.0")
+ (license "BSD")
+ (category data)
+ (author "Satoru Takabayashi and Ivan Raikov")
+ (maintainer "Ivan Raikov")
+ (dependencies datatype matchable yasos lalr getopt-long srfi-1 srfi-13 srfi-14 srfi-69 multidoc)
+ (build-dependencies silex)
+ (test-dependencies test)
+ (components
+  (extension scbib
+             (source "scbib.scm")
+             (source-dependencies "box.scm" "stack.scm"))
+  (generated-source-file bibtex-lexer
+                         (source "bibtex.l.scm")
+                         (source-dependencies "bibtex.l" "runsilex.scm")
+                         (custom-build "gen-lexer"))
+  (generated-source-file bibtex-grammar
+                         (source "bibtex.yy.scm")
+                         (source-dependencies "bibtex.grm")
+                         (custom-build "gen-parser"))
+  (extension scbib.bibtex
+             (source "scbib-bibtex.scm")
+             (source-dependencies "box.scm" "stack.scm")
+             (component-dependencies scbib bibtex-lexer bibtex-grammar))
+  (extension scbib.style
+             (source "scbib-style.scm")
+             (source-dependencies "box.scm" "stack.scm")
+             (component-dependencies scbib scbib.bibtex))
+  (extension scbib.processor
+             (source "scbib-processor.scm")
+             (source-dependencies "box.scm" "stack.scm")
+             (component-dependencies scbib scbib.style))
+  (extension scbib.cli
+             (source "scbib-cli.scm")
+             (source-dependencies "box.scm" "stack.scm")
+             (component-dependencies scbib scbib.bibtex scbib.style scbib.processor))
+  (program scbib-program
+           (source "scbib-main.scm")
+           (install-name "scbib")
+           (component-dependencies scbib.cli))
+  ))

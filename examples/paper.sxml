@@ -1,0 +1,27 @@
+;; A short paper that cites entries of refs.bib, for cite.scm and
+;; cli.sh.  (cite KEY ...) cites one or more entries; the attributes
+;; mode, prefix and locator change how a citation is written, and
+;; (bibliography) is replaced by the list of cited entries.
+
+(wiki-page
+ (Header (title "Notes on Document Tools"))
+ (body
+  (section 2 "Introduction"
+   (p "Programs that typeset documents have a long history "
+      (cite "Knuth1984" "Lamport1994") ". "
+      (cite (@ (mode "author-in-text")) "Flatt2009")
+      " argue that documentation tools should be programs in their own right, "
+      "and converters such as " (cite (@ (mode "author-in-text")) "Pandoc")
+      " translate between many formats."))
+  (section 2 "Layout"
+   (p "Laying out structured text is the job of a pretty printer "
+      (cite (@ (prefix "see") (locator "pp. 223-225")) "Wadler2003")
+      ". Generic traversals of the document tree "
+      (cite "Lammel2003") " keep transformations short.")
+   (p "Reading the input is a matter of lexing and parsing; LALR(1) parsers "
+      "compute their look-ahead sets efficiently "
+      (cite (@ (mode "suppress-author")) "DeRemer1982")
+      ", and approximate search " (cite "WuManber1992")
+      " helps find misspelled keys."))
+  (section 2 "References"
+   (bibliography))))

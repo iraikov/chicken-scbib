@@ -1,0 +1,49 @@
+;; LALR(1) grammar of BibTeX files, for the lalr parser generator.
+;;
+;; Running this file with csi writes the parser to bibtex.yy.scm.
+;; The parser returns the list of items of a file in reverse order:
+;;
+;;   (entry TYPE KEY ((FIELD . VALUE) ...))
+;;   (string NAME VALUE)
+;;   (preamble VALUE)
+;;   #f                           for an item skipped after an error
+;;
+;; where a VALUE is a list of (text . STRING) and (macro . NAME) parts
+;; to be concatenated.
+
+(import scheme (chicken base) lalr)
+
+(lalr-parser
+
+ (output: bibtex-parser "bibtex.yy.scm")
+ (expect: 0)
+
+ (AT STRINGDEF PREAMBLE LBRACE RBRACE COMMA EQUALS HASH IDENT NUMBER STRING OTHER)
+
+ (database  ()                                     : '()
+            (database item)                        : (cons $2 $1))
+
+ (item      (AT LBRACE key RBRACE)                 : (list 'entry $1 $3 '())
+            (AT LBRACE key COMMA fields RBRACE)    : (list 'entry $1 $3 $5)
+            (STRINGDEF LBRACE IDENT EQUALS value RBRACE) : (list 'string $3 (reverse $5))
+            (PREAMBLE LBRACE value RBRACE)         : (list 'preamble (reverse $3))
+            (error RBRACE)                         : #f)
+
+ (key       (IDENT)                                : $1
+            (NUMBER)                               : $1)
+
+ (fields    ()                                     : '()
+            (field-seq)                            : (reverse $1)
+            (field-seq COMMA)                      : (reverse $1))
+
+ (field-seq (field)                                : (list $1)
+            (field-seq COMMA field)                : (cons $3 $1))
+
+ (field     (IDENT EQUALS value)                   : (cons $1 (reverse $3)))
+
+ (value     (atom)                                 : (list $1)
+            (value HASH atom)                      : (cons $3 $1))
+
+ (atom      (STRING)                               : (cons 'text $1)
+            (NUMBER)                               : (cons 'text $1)
+            (IDENT)                                : (cons 'macro $1)))
