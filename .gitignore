@@ -1,0 +1,23 @@
+# Editor backups and lock files
+*~
+*.ss#*
+.#*.ss
+*.scm#*
+.#*.scm
+
+# CHICKEN build artifacts (chicken-install)
+*.import.scm
+*.build.sh
+*.install.sh
+*.link
+*.a
+*.o
+*.so
+*.c
+
+# lexer and parser generated files
+bibtex.l.scm
+bibtex.yy.scm
+
+# The scbib program, as built in the source directory
+/scbib-program
