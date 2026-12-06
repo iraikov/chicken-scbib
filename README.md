@@ -234,11 +234,9 @@ multidoc document --scbib citation processor (style)--> document with
 
 ### Design Principles
 
-1. **Values, not Globals**: Databases are immutable values; no global state holds entries
-2. **Deterministic Keys**: Generated keys depend on the entries alone, not on their order or on how often keys were asked for
-3. **One Style for All Formats**: Styles produce multidoc inlines, and escaping is left to the writers
-4. **Generated Parsers**: The BibTeX syntax is a SILex specification and an LALR(1) grammar, not hand-written string handling
-5. **Protocols**: The database implements multidoc's reference-database protocol, and the processor its citation-processor protocol
+1. **Deterministic Keys**: Generated keys depend on the entries alone, and not on their order or citation frequency.
+2. **One Style for All Formats**: Styles produce multidoc inlines, and escaping is left to the writers.
+3. **Protocols**: The database implements multidoc's reference-database protocol, and the processor its citation-processor protocol.
 
 ## Database Format
 
